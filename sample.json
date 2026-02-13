@@ -1,0 +1,1913 @@
+{
+  "entity": "mistplay.com",
+  "generated_at": "2026-02-13",
+  "rows": [
+    {
+      "id": "mistplay_android_app_events_aws_s3_athena",
+      "row_label": "Mistplay Android app event telemetry (AWS data lake)",
+      "cells": {
+        "source": {
+          "value": "Mistplay Android app event telemetry",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Describes Android app events and the move to AWS S3 + Athena as the primary data lake; new events routed to Kinesis Firehose."
+            }
+          ]
+        },
+        "description": {
+          "value": "Android app events are ingested via AWS Kinesis Firehose into an S3-based data lake and queried via Amazon Athena, with schema management via AWS Glue Data Catalog.",
+          "confidence": 0.97,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Phase 2: events → Firehose → S3; Glue crawlers index data for Athena querying."
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.99,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Uses AWS-managed services (S3, Athena, Glue, Kinesis Firehose)."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Mentions a 'large amount of event information' but provides no volumes."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Streaming ingest; Glue crawler refreshes schema ~every 24 hours",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "States the Glue crawler is scheduled every 24 hours."
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Android app (AWS SDK for Java) → Kinesis Firehose delivery stream → Amazon S3",
+          "confidence": 0.97,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Phase 2: integrated AWS SDK for Java; events pointed to Firehose delivery stream with destination S3."
+            }
+          ]
+        },
+        "process": {
+          "value": "Firehose source record transformation + record format conversion; partitioning by day; Glue crawler keeps catalog up to date",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Mentions source record transformation, record format conversion, and partitioning by day; Glue crawler scheduled every 24 hours."
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "S3 data lake + AWS Glue Data Catalog + Amazon Athena",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Analytics querying via Athena; internal business analytics use cases",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Describes event analytics and AWS being the primary data lake for analytics tasks."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_legacy_firebase_bigquery_events",
+      "row_label": "Legacy: Firebase Analytics → BigQuery (pre-migration)",
+      "cells": {
+        "source": {
+          "value": "Firebase Analytics event data (Android app) exposed in BigQuery (legacy)",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "States Android app sent event data to Firebase and used Firebase↔BigQuery integration for analytics."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mistplay historically collected Android app events in Firebase, then used Firebase's out-of-the-box integration to expose the data in BigQuery for analytics (later migrated to AWS).",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.99,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Legacy stack included Firebase and BigQuery (GCP-managed services)."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "No public volumes for Firebase/BigQuery event data provided."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Unknown (Firebase-to-BigQuery export cadence not specified in the public source)",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Source describes integration but does not state export frequency/latency."
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Android app → Firebase Analytics; Firebase integration exposes data in BigQuery",
+          "confidence": 0.92,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "process": {
+          "value": "Managed export/integration between Firebase and BigQuery (details not provided publicly)",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Mentions 'out-of-the-box integration' without implementation details."
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Google BigQuery (legacy)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Analytics on event data in BigQuery (legacy)",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "States BigQuery was used to expose event data for further analytics."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_bigquery_to_s3_historical_migration",
+      "row_label": "Historical migration: BigQuery → GCS → Parquet → EC2/gsutil → S3 → Glue/Athena",
+      "cells": {
+        "source": {
+          "value": "Historical event tables from BigQuery (legacy store) migrated into AWS S3",
+          "confidence": 0.97,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Phase 1: bq exports from BigQuery to GCS, transform to parquet, transfer to S3, index with Glue crawlers."
+            }
+          ]
+        },
+        "description": {
+          "value": "One-time/periodic migration pipeline exporting BigQuery tables to Google Cloud Storage, cleaning/flattening and converting to compressed Parquet, copying to S3 via EC2/gsutil, then indexing with AWS Glue for Athena querying.",
+          "confidence": 0.97,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Uses GCP (BigQuery, GCS) and AWS (EC2, S3, Glue, Athena)."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "No table sizes or row counts provided."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Batch migration (timeline/cadence not specified publicly)",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Describes steps but not end-to-end migration duration."
+            }
+          ]
+        },
+        "ingest": {
+          "value": "`bq` export → Google Cloud Storage → transform to Parquet → `gsutil` copy from EC2 to S3",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "process": {
+          "value": "Clean & flatten exported data; convert to compressed Parquet; Glue crawlers index into Glue Data Catalog",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Phase 1 includes cleaning/flattening and Parquet conversion; Glue crawlers index data."
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "S3 + Glue Data Catalog + Athena (post-migration)",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Analysts query migrated historical datasets via Athena",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Phase 1 culminates in Glue tables making data accessible for Athena querying."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_mmp_appsflyer",
+      "row_label": "Attribution / MMP: AppsFlyer",
+      "cells": {
+        "source": {
+          "value": "AppsFlyer (mobile measurement partner)",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists AppsFlyer as a mobile measurement partner for billing/attribution, campaign measurement, fraud detection, and confirming installs."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mobile attribution and measurement for campaign performance, billing/attribution, fraud detection, and install confirmation for the rewards program.",
+          "confidence": 0.97,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "AppsFlyer is referenced as a third-party tracking technology partner (SaaS)."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Does not disclose event volumes or retention beyond cookie/tracking durations."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Likely near real-time postbacks; exact SLA not publicly disclosed",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Indicates AppsFlyer is used for billing/attribution and install confirmation; timing specifics not provided."
+            }
+          ]
+        },
+        "ingest": {
+          "value": "App-side tracking/SDK + AppsFlyer processing → postbacks/exports to Mistplay systems",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Describes usage of AppsFlyer for measurement and attribution; integration mechanism not specified."
+            }
+          ]
+        },
+        "process": {
+          "value": "Attribution/fraud rules and campaign measurement within AppsFlyer; Mistplay uses outputs for billing and install validation",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "AppsFlyer platform (SaaS) + Mistplay internal data estate (unspecified)",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Confirms AppsFlyer usage but does not state Mistplay-side storage location."
+            }
+          ]
+        },
+        "consume": {
+          "value": "User acquisition, billing/attribution operations, fraud monitoring, rewards install validation",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_mmp_adjust",
+      "row_label": "Attribution / MMP: Adjust",
+      "cells": {
+        "source": {
+          "value": "Adjust (mobile measurement partner)",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Adjust as an MMP used for billing/attribution, campaign measurement, fraud detection, and install confirmation."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mobile attribution/measurement and fraud detection; used to confirm installs for the rewards program.",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "latency": {
+          "value": "Likely near real-time postbacks; exact SLA not publicly disclosed",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "App tracking + Adjust processing → postbacks/exports to Mistplay systems (mechanics not specified publicly)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "process": {
+          "value": "Attribution and fraud detection logic in Adjust; outputs used for billing, campaign measurement, and install confirmation",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Adjust platform (SaaS) + Mistplay internal data estate (unspecified)",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "UA measurement, billing/attribution operations, fraud monitoring, rewards install validation",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_mmp_singular",
+      "row_label": "Attribution / MMP: Singular",
+      "cells": {
+        "source": {
+          "value": "Singular (mobile measurement partner)",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Singular as an MMP used for billing/attribution, campaign measurement, fraud detection, and install confirmation."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mobile measurement for billing/attribution and campaign performance; fraud detection and install confirmation for rewards program.",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "latency": {
+          "value": "Likely near real-time postbacks; exact SLA not publicly disclosed",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "App tracking + Singular processing → postbacks/exports to Mistplay systems (mechanics not specified publicly)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "process": {
+          "value": "Attribution/measurement and fraud detection logic in Singular; Mistplay uses outputs for billing and install confirmation",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Singular platform (SaaS) + Mistplay internal data estate (unspecified)",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "UA measurement, billing/attribution operations, fraud monitoring, rewards install validation",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_mmp_kochava",
+      "row_label": "Attribution / MMP: Kochava",
+      "cells": {
+        "source": {
+          "value": "Kochava (mobile measurement partner)",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Kochava as an MMP used for billing/attribution, campaign measurement, fraud detection, and install confirmation."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mobile measurement partner used for billing/attribution, measuring campaign performance, fraud detection, and confirming installs for the rewards program.",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "latency": {
+          "value": "Likely near real-time postbacks; exact SLA not publicly disclosed",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "App tracking + Kochava processing → postbacks/exports to Mistplay systems (mechanics not specified publicly)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "process": {
+          "value": "Attribution/measurement and fraud detection logic in Kochava; Mistplay uses outputs for billing and install confirmation",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Kochava platform (SaaS) + Mistplay internal data estate (unspecified)",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "UA measurement, billing/attribution operations, fraud monitoring, rewards install validation",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_mmp_airbridge",
+      "row_label": "Attribution / MMP: Airbridge",
+      "cells": {
+        "source": {
+          "value": "Airbridge (mobile measurement partner)",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Airbridge as an MMP used for billing/attribution, campaign measurement, fraud detection, and install confirmation."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mobile measurement partner used for billing/attribution, campaign performance measurement, fraud detection, and confirming installs for rewards program.",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "latency": {
+          "value": "Likely near real-time postbacks; exact SLA not publicly disclosed",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "App tracking + Airbridge processing → postbacks/exports to Mistplay systems (mechanics not specified publicly)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "process": {
+          "value": "Attribution/measurement and fraud detection logic in Airbridge; Mistplay uses outputs for billing and install confirmation",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Airbridge platform (SaaS) + Mistplay internal data estate (unspecified)",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "UA measurement, billing/attribution operations, fraud monitoring, rewards install validation",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_internal_event_sink",
+      "row_label": "Internal analytics collector: Event Sink (.mistplay.com)",
+      "cells": {
+        "source": {
+          "value": "Event Sink (.mistplay.com)",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists 'Event Sink' as providing business analytics for the Mistplay app."
+            }
+          ]
+        },
+        "description": {
+          "value": "Internal event collection endpoint/service used to provide business analytics about how users use the Mistplay app.",
+          "confidence": 0.92,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Domain indicates a Mistplay-managed endpoint; hosting/cloud is not specified."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "latency": {
+          "value": "Unknown (likely near real-time event collection; not publicly specified)",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Mistplay/Onplay apps → Event Sink endpoint",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Event Sink for Mistplay App and Onplay App."
+            }
+          ]
+        },
+        "process": {
+          "value": "Unknown (internal analytics processing not publicly described)",
+          "confidence": 0.4,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Confirms purpose but not internal pipeline details."
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Unknown (internal storage/warehouse not publicly described)",
+          "confidence": 0.35,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Internal business analytics",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_streaming_kinesis_business_analytics",
+      "row_label": "Streaming/event transport: AWS Kinesis",
+      "cells": {
+        "source": {
+          "value": "AWS Kinesis",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "States AWS Kinesis provides business analytics and acts as a transmitter between device systems."
+            }
+          ]
+        },
+        "description": {
+          "value": "Kinesis is used as an event/analytics transport layer between device systems and Mistplay analytics workflows; AWS blog describes use of Kinesis Firehose to ingest and store events in S3.",
+          "confidence": 0.92,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            },
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.99,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Kinesis Firehose is an AWS-managed service."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (depends on event volume; not publicly disclosed)",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "No throughput/volume figures provided."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Streaming (near real time); downstream schema refresh via Glue crawler ~24h",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Streaming via Firehose; crawler runs every 24 hours."
+            }
+          ]
+        },
+        "ingest": {
+          "value": "App/backend producers → Kinesis (incl. Firehose delivery streams)",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            },
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "process": {
+          "value": "Firehose transformations and format conversion for analytics events (where applicable)",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "Mentions source record transformation and record format conversion."
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Typically lands in S3 data lake for analytics (via Firehose) and/or feeds internal systems (not fully specified)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Analytics workflows and internal business analytics consumers",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_product_analytics_mixpanel",
+      "row_label": "Product analytics: Mixpanel",
+      "cells": {
+        "source": {
+          "value": "Mixpanel",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Mixpanel for Mistplay App, Loyalty Hub, and HEX."
+            }
+          ]
+        },
+        "description": {
+          "value": "Collects usage data to monitor app usage, conduct business research, and help prevent fraudulent behavior.",
+          "confidence": 0.96,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Mixpanel is a third-party analytics SaaS."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "latency": {
+          "value": "Unknown (likely near real-time event capture; not publicly specified)",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Client-side SDK/event instrumentation → Mixpanel",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Describes Mixpanel collecting data from mobile device systems."
+            }
+          ]
+        },
+        "process": {
+          "value": "Event aggregation and analytics within Mixpanel (details not described publicly by Mistplay)",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Confirms purpose; does not detail Mixpanel project setup or data modeling."
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Mixpanel cloud data store (SaaS)",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Product analytics and business research teams; fraud-related insights",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_crash_monitoring_crashlytics_firebase_analytics",
+      "row_label": "Crash/error monitoring: Crashlytics / Firebase Analytics",
+      "cells": {
+        "source": {
+          "value": "Crashlytics / Firebase Analytics",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Crashlytics/Firebase Analytics for the Mistplay App."
+            }
+          ]
+        },
+        "description": {
+          "value": "Collects crash/error information and related analytics to keep the mobile app running; Firebase Analytics was also part of the legacy event pipeline prior to migrating event analytics to AWS.",
+          "confidence": 0.92,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            },
+            {
+              "title": "Mistplay: Improving Business Analytics with Amazon S3 & Amazon Athena",
+              "url": "https://aws.amazon.com/blogs/startups/mistplay-improving-business-analytics-with-amazon-s3-amazon-athena/",
+              "note": "States Android app sent event data to Firebase historically."
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Provides retention (e.g., 90 days) but not volumes."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Unknown (typically near real-time crash reporting; not specified in Mistplay public docs)",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Mobile SDK → Crashlytics/Firebase backend",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Indicates Crashlytics collects information and reports errors/analysis."
+            }
+          ]
+        },
+        "process": {
+          "value": "Crash/error aggregation and diagnostics within Crashlytics/Firebase (details not specified by Mistplay)",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Firebase/Crashlytics platform (SaaS)",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Engineering teams for stability monitoring and debugging",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_crash_monitoring_embrace",
+      "row_label": "Crash/performance monitoring: Embrace",
+      "cells": {
+        "source": {
+          "value": "Embrace",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Embrace as collecting information and reporting errors/analytics to help keep the mobile app running."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mobile app observability tool for errors and analytics to support app stability/performance.",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Provides a duration (e.g., 14 days) but not data volume."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Unknown (typically near real-time error reporting; not specified in Mistplay public docs)",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Mobile SDK → Embrace backend",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "process": {
+          "value": "Error/performance aggregation in Embrace (details not specified by Mistplay)",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Embrace platform (SaaS)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Engineering teams for app reliability monitoring",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_sdk_monitoring_sentry",
+      "row_label": "Error tracking: Sentry (Loyalty Hub / HEX)",
+      "cells": {
+        "source": {
+          "value": "Sentry",
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Sentry for Mistplay App, Loyalty Hub, and HEX; used for real-time error tracking and performance monitoring of the SDK."
+            }
+          ]
+        },
+        "description": {
+          "value": "Real-time error tracking and performance monitoring (SDK-related) for Loyalty Hub / HEX and related surfaces.",
+          "confidence": 0.92,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "latency": {
+          "value": "Real-time error tracking (per description); exact SLA not publicly disclosed",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "States 'real-time error tracking and performance monitoring'."
+            }
+          ]
+        },
+        "ingest": {
+          "value": "SDK/app instrumentation → Sentry",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "process": {
+          "value": "Event/error aggregation and performance analytics within Sentry (details not specified by Mistplay)",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Sentry platform (SaaS)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Engineering teams for incident triage and performance monitoring",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_operational_services_dynamodb_event_driven_aws",
+      "row_label": "Operational backend data: DynamoDB + event-driven AWS services",
+      "cells": {
+        "source": {
+          "value": "Backend services data (Mistplay platform)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Backend Engineer II",
+              "url": "https://jobs.lever.co/mistplay/acb78fa5-3ff6-4a07-9a6e-6b2cff3738fe",
+              "note": "Lists AWS DynamoDB and AWS services (SNS, SQS, Lambda, S3, Kinesis) used in backend systems."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mistplay backend systems use AWS-managed services, including DynamoDB as a non-relational database, plus SNS/SQS/Lambda/S3/Kinesis for cloud-native and event-driven architectures.",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Backend Engineer II",
+              "url": "https://jobs.lever.co/mistplay/acb78fa5-3ff6-4a07-9a6e-6b2cff3738fe"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Backend Engineer II",
+              "url": "https://jobs.lever.co/mistplay/acb78fa5-3ff6-4a07-9a6e-6b2cff3738fe",
+              "note": "Specifically references AWS cloud services."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed; depends on production workload)",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Backend Engineer II",
+              "url": "https://jobs.lever.co/mistplay/acb78fa5-3ff6-4a07-9a6e-6b2cff3738fe",
+              "note": "No volumes or dataset sizes provided."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Operational/transactional (typically low-latency); exact targets not publicly disclosed",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Backend Engineer II",
+              "url": "https://jobs.lever.co/mistplay/acb78fa5-3ff6-4a07-9a6e-6b2cff3738fe",
+              "note": "Mentions scalable backend systems; does not specify SLOs."
+            }
+          ]
+        },
+        "ingest": {
+          "value": "App/backend writes → DynamoDB; events/messages via SNS/SQS/Kinesis; object storage via S3",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Backend Engineer II",
+              "url": "https://jobs.lever.co/mistplay/acb78fa5-3ff6-4a07-9a6e-6b2cff3738fe"
+            }
+          ]
+        },
+        "process": {
+          "value": "Event-driven processing (e.g., Lambda consumers), asynchronous messaging (SNS/SQS), streaming (Kinesis); service-specific transforms",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Backend Engineer II",
+              "url": "https://jobs.lever.co/mistplay/acb78fa5-3ff6-4a07-9a6e-6b2cff3738fe"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Operational stores: DynamoDB and S3 (analytics lake and/or operational objects as applicable)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Backend Engineer II",
+              "url": "https://jobs.lever.co/mistplay/acb78fa5-3ff6-4a07-9a6e-6b2cff3738fe"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Production backend services and internal platform features",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Backend Engineer II",
+              "url": "https://jobs.lever.co/mistplay/acb78fa5-3ff6-4a07-9a6e-6b2cff3738fe"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_ml_platform_airflow_sagemaker_redis_terraform",
+      "row_label": "ML platform: Airflow → SageMaker endpoints + Redis/Valkey feature store (Terraform-managed)",
+      "cells": {
+        "source": {
+          "value": "Mistplay ML Platform (Data Platform team)",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior ML Platform / ML Infrastructure Engineer II",
+              "url": "https://jobs.lever.co/mistplay/82b9cc6e-5361-44f2-b9be-4b698e356517",
+              "note": "Describes standardized training-to-serving pipelines with Airflow, SageMaker inference, Redis/Valkey patterns, and Terraform-managed infra."
+            }
+          ]
+        },
+        "description": {
+          "value": "Standardized ML training-to-serving pipelines orchestrated with Airflow, deployed to AWS SageMaker for real-time and batch inference; uses Redis/Valkey (ElastiCache) for ultra-low-latency serving patterns and online feature retrieval; infra provisioned via Terraform (incl. ECR/ECS/EKS resources).",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior ML Platform / ML Infrastructure Engineer II",
+              "url": "https://jobs.lever.co/mistplay/82b9cc6e-5361-44f2-b9be-4b698e356517"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.99,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior ML Platform / ML Infrastructure Engineer II",
+              "url": "https://jobs.lever.co/mistplay/82b9cc6e-5361-44f2-b9be-4b698e356517",
+              "note": "References AWS SageMaker, ECR/ECS/EKS, ElastiCache/Valkey, VPC endpoints."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (training data and feature volume not publicly disclosed)",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior ML Platform / ML Infrastructure Engineer II",
+              "url": "https://jobs.lever.co/mistplay/82b9cc6e-5361-44f2-b9be-4b698e356517",
+              "note": "Mentions production-grade ML/data platforms but no dataset sizes."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Real-time inference with ultra-low-latency serving patterns; also supports batch inference",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior ML Platform / ML Infrastructure Engineer II",
+              "url": "https://jobs.lever.co/mistplay/82b9cc6e-5361-44f2-b9be-4b698e356517",
+              "note": "Calls out real-time and batch inference on SageMaker and ultra-low-latency patterns with Redis/Valkey."
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Airflow orchestrates training-to-serving pipelines; model artifacts packaged and deployed to SageMaker endpoints",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior ML Platform / ML Infrastructure Engineer II",
+              "url": "https://jobs.lever.co/mistplay/82b9cc6e-5361-44f2-b9be-4b698e356517"
+            }
+          ]
+        },
+        "process": {
+          "value": "Artifact management, environment provisioning, deployment/rollback; feature freshness checks and drift/quality gates; autoscaling and canary/blue-green strategies on SageMaker",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior ML Platform / ML Infrastructure Engineer II",
+              "url": "https://jobs.lever.co/mistplay/82b9cc6e-5361-44f2-b9be-4b698e356517",
+              "note": "Mentions end-to-end observability, drift/quality gates, and deployment strategies."
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Online serving store: Redis/Valkey (ElastiCache); other training/feature warehouses not specified publicly",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior ML Platform / ML Infrastructure Engineer II",
+              "url": "https://jobs.lever.co/mistplay/82b9cc6e-5361-44f2-b9be-4b698e356517",
+              "note": "Explicitly references Redis/Valkey and ElastiCache; does not specify the offline feature store/warehouse."
+            }
+          ]
+        },
+        "consume": {
+          "value": "Production services calling SageMaker endpoints; data science and ML engineering teams via platform abstractions and observability dashboards",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior ML Platform / ML Infrastructure Engineer II",
+              "url": "https://jobs.lever.co/mistplay/82b9cc6e-5361-44f2-b9be-4b698e356517"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_cloud_platform_iac_cicd_kubernetes",
+      "row_label": "Cloud platform engineering: AWS + Terraform + Kubernetes/EKS + GitHub Actions + ArgoCD",
+      "cells": {
+        "source": {
+          "value": "Cloud infrastructure & DevOps toolchain",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior DevOps Engineer II",
+              "url": "https://jobs.lever.co/mistplay/35783152-a256-4cf9-a0e3-6478272a25a9",
+              "note": "References AWS, Terraform/OpenTofu, Docker, Kubernetes/EKS, GitHub Actions, ArgoCD."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mistplay's platform uses AWS cloud infrastructure with Infrastructure-as-Code via Terraform (or OpenTofu), containerization via Docker, orchestration via Kubernetes/EKS, and CI/CD using GitHub Actions and ArgoCD.",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior DevOps Engineer II",
+              "url": "https://jobs.lever.co/mistplay/35783152-a256-4cf9-a0e3-6478272a25a9"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.98,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior DevOps Engineer II",
+              "url": "https://jobs.lever.co/mistplay/35783152-a256-4cf9-a0e3-6478272a25a9"
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "N/A (infrastructure control plane rather than a dataset)",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior DevOps Engineer II",
+              "url": "https://jobs.lever.co/mistplay/35783152-a256-4cf9-a0e3-6478272a25a9",
+              "note": "Role is infrastructure-focused; no data volumes discussed."
+            }
+          ]
+        },
+        "latency": {
+          "value": "N/A (deployment/operations workflows)",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior DevOps Engineer II",
+              "url": "https://jobs.lever.co/mistplay/35783152-a256-4cf9-a0e3-6478272a25a9"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Git-based IaC and CI/CD pipelines (GitHub Actions) triggering infrastructure/app deployments via ArgoCD",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior DevOps Engineer II",
+              "url": "https://jobs.lever.co/mistplay/35783152-a256-4cf9-a0e3-6478272a25a9"
+            }
+          ]
+        },
+        "process": {
+          "value": "Provisioning and deployment automation, monitoring/logging/alerting operations (specific observability tools not specified)",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior DevOps Engineer II",
+              "url": "https://jobs.lever.co/mistplay/35783152-a256-4cf9-a0e3-6478272a25a9",
+              "note": "Mentions implementing monitoring/logging/alerting solutions but not vendor tools."
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "N/A (infrastructure tooling)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior DevOps Engineer II",
+              "url": "https://jobs.lever.co/mistplay/35783152-a256-4cf9-a0e3-6478272a25a9"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Engineering teams (SRE/DevOps/platform/data/ML) operating production systems",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior DevOps Engineer II",
+              "url": "https://jobs.lever.co/mistplay/35783152-a256-4cf9-a0e3-6478272a25a9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_analytics_bi_experimentation_tooling",
+      "row_label": "Analytics/BI & experimentation tooling (referenced in hiring): Tableau/Looker/Power BI + Optimizely/Statsig + Databricks",
+      "cells": {
+        "source": {
+          "value": "Analytics & experimentation function toolset (exact vendors in use not confirmed)",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Manager, Analytics & Experimentation",
+              "url": "https://jobs.lever.co/mistplay/b8e59d31-1ccb-4710-98d3-7db1c38ff401",
+              "note": "Lists BI platforms 'such as Tableau, Looker, or Power BI', experimentation platforms 'like Optimizely or Statsig', and warehouses 'such as Databricks'."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mistplay's analytics organization references BI platforms (Tableau/Looker/Power BI), experimentation platforms (Optimizely/Statsig), and data warehouse technologies (Databricks) as relevant experience—suggesting these categories may be in use or under consideration.",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Manager, Analytics & Experimentation",
+              "url": "https://jobs.lever.co/mistplay/b8e59d31-1ccb-4710-98d3-7db1c38ff401"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Manager, Analytics & Experimentation",
+              "url": "https://jobs.lever.co/mistplay/b8e59d31-1ccb-4710-98d3-7db1c38ff401",
+              "note": "Referenced tools are commonly cloud/SaaS; the posting does not explicitly confirm deployment model."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Manager, Analytics & Experimentation",
+              "url": "https://jobs.lever.co/mistplay/b8e59d31-1ccb-4710-98d3-7db1c38ff401",
+              "note": "No dataset sizes are described in the posting."
+            }
+          ]
+        },
+        "latency": {
+          "value": "Unknown (depends on internal analytics stack; not publicly disclosed)",
+          "confidence": 0.5,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Manager, Analytics & Experimentation",
+              "url": "https://jobs.lever.co/mistplay/b8e59d31-1ccb-4710-98d3-7db1c38ff401"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Analytics pipelines and experimentation instrumentation (exact mechanics/tools not specified publicly)",
+          "confidence": 0.5,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Manager, Analytics & Experimentation",
+              "url": "https://jobs.lever.co/mistplay/b8e59d31-1ccb-4710-98d3-7db1c38ff401",
+              "note": "Mentions pipeline management and experimentation, but does not specify ingestion tooling."
+            }
+          ]
+        },
+        "process": {
+          "value": "Analytics projects, decision models, and experiment design/analysis (A/B tests); tooling vendor specifics not confirmed",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Manager, Analytics & Experimentation",
+              "url": "https://jobs.lever.co/mistplay/b8e59d31-1ccb-4710-98d3-7db1c38ff401"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Referenced warehouse category: 'such as Databricks' (not confirmed as in-use)",
+          "confidence": 0.55,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Manager, Analytics & Experimentation",
+              "url": "https://jobs.lever.co/mistplay/b8e59d31-1ccb-4710-98d3-7db1c38ff401"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Dashboards and experimentation readouts for stakeholders; product funnel deep dives",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay - Senior Manager, Analytics & Experimentation",
+              "url": "https://jobs.lever.co/mistplay/b8e59d31-1ccb-4710-98d3-7db1c38ff401"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mistplay_website_analytics_support_marketing_cookies",
+      "row_label": "Website analytics/support/marketing tools: Google Analytics + HubSpot + OneTrust + Zendesk + reCAPTCHA + ShareThis/AddThis",
+      "cells": {
+        "source": {
+          "value": "Mistplay.com website cookies and tracking technologies",
+          "confidence": 0.95,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Lists Google Analytics, HubSpot, OneTrust (cookie consent), Zendesk (support), Google reCAPTCHA, ShareThis, AddThis among others."
+            }
+          ]
+        },
+        "description": {
+          "value": "Mistplay.com uses common web analytics, marketing, consent, and support tooling (Google Analytics, HubSpot, OneTrust, Zendesk) plus anti-bot and sharing/advertising-related technologies (reCAPTCHA, ShareThis/AddThis).",
+          "confidence": 0.92,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "cloud": {
+          "value": true,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "These are third-party hosted services; Mistplay does not state hosting details beyond vendors/domains."
+            }
+          ]
+        },
+        "size_of_data": {
+          "value": "Unknown (not publicly disclosed)",
+          "confidence": 0.85,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "latency": {
+          "value": "Unknown (typically near real-time web analytics; not specified in Mistplay public docs)",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "ingest": {
+          "value": "Browser cookies/pixels/tags → Google Analytics/HubSpot/etc.",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice",
+              "note": "Describes cookies/pixels/web beacons used on the website."
+            }
+          ]
+        },
+        "process": {
+          "value": "Vendor-managed aggregation and reporting (GA/HubSpot/Zendesk/consent tooling)",
+          "confidence": 0.65,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "warehouse": {
+          "value": "Vendor platforms (Google Analytics, HubSpot, Zendesk, OneTrust, ShareThis/AddThis)",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        },
+        "consume": {
+          "value": "Marketing, web/product teams, and customer support operations",
+          "confidence": 0.75,
+          "evidence": [
+            {
+              "title": "Mistplay Cookie Notice",
+              "url": "https://www.mistplay.com/legal/cookie-notice"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
